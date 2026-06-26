@@ -50,9 +50,9 @@ annotations (20), reliability (20).
 
 First run, the official reference servers:
 
-  Time 100 | Filesystem 94 | Git 90 | Sequential-Thinking 80 | Everything 78 | Memory 76 | Fetch 76
+  Time 100 | Filesystem 94 | Git 90 | Everything 80 | Sequential-Thinking 80 | Fetch 80 | Memory 76
 
-Average 85/100. Schemas are great across the board. But 4 of the 7 declare NO readOnlyHint/
+Average 86/100. Schemas are great across the board. But 4 of the 7 declare NO readOnlyHint/
 destructiveHint at all — meaning an agent can't tell which of their tools mutate state vs just
 read. For tools you're letting an LLM call autonomously, that seems like it actually matters.
 
@@ -94,9 +94,9 @@ No marketing read. It reads the server.
 ```
 First leaderboard:
 
-Time 100 · Filesystem 94 · Git 90 · Sequential-Thinking 80 · Everything 78 · Memory 76 · Fetch 76
+Time 100 · Filesystem 94 · Git 90 · Everything 80 · Sequential-Thinking 80 · Fetch 80 · Memory 76
 
-Avg 85/100. Every server gets an embeddable badge.
+Avg 86/100. Every server gets an embeddable badge.
 
 MIT, PRs welcome 👇
 github.com/konstro-build/mcpscore
