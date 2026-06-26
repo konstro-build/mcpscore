@@ -1,5 +1,5 @@
 {
-  "name": "mcpscore",
+  "name": "@konstro-build/mcpscore",
   "version": "0.1.0",
   "description": "Score public MCP servers on the quality and honesty of their tool definitions.",
   "type": "module",

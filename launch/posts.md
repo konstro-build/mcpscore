@@ -29,6 +29,7 @@ also gets an embeddable badge.
 
 Repo (MIT): https://github.com/konstro-build/mcpscore
 Leaderboard: https://github.com/konstro-build/mcpscore/blob/main/results/LEADERBOARD.md
+Try it: npx @konstro-build/mcpscore run
 
 Would love feedback on the scoring rubric — especially what other quality signals matter
 to people actually shipping MCP servers.

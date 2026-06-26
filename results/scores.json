@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-26T18:21:15.964Z",
+  "generatedAt": "2026-06-26T18:25:25.324Z",
   "count": 7,
   "servers": [
     {
@@ -42,7 +42,7 @@
       "connected": true,
       "vendor": "modelcontextprotocol",
       "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/time",
-      "ms": 628
+      "ms": 623
     },
     {
       "id": "filesystem",
@@ -78,13 +78,13 @@
           "label": "Reliability",
           "points": 20,
           "max": 20,
-          "detail": "Connected and listed 14 tools cleanly (1.7s incl. cold start)."
+          "detail": "Connected and listed 14 tools cleanly (1.6s incl. cold start)."
         }
       ],
       "connected": true,
       "vendor": "modelcontextprotocol",
       "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
-      "ms": 1716
+      "ms": 1640
     },
     {
       "id": "git",
@@ -126,7 +126,7 @@
       "connected": true,
       "vendor": "modelcontextprotocol",
       "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/git",
-      "ms": 697
+      "ms": 688
     },
     {
       "id": "everything",
@@ -162,13 +162,13 @@
           "label": "Reliability",
           "points": 20,
           "max": 20,
-          "detail": "Connected and listed 13 tools cleanly (2.0s incl. cold start)."
+          "detail": "Connected and listed 13 tools cleanly (2.6s incl. cold start)."
         }
       ],
       "connected": true,
       "vendor": "modelcontextprotocol",
       "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/everything",
-      "ms": 1999
+      "ms": 2628
     },
     {
       "id": "sequential-thinking",
@@ -204,13 +204,13 @@
           "label": "Reliability",
           "points": 20,
           "max": 20,
-          "detail": "Connected and listed 1 tools cleanly (2.0s incl. cold start)."
+          "detail": "Connected and listed 1 tools cleanly (1.9s incl. cold start)."
         }
       ],
       "connected": true,
       "vendor": "modelcontextprotocol",
       "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking",
-      "ms": 1973
+      "ms": 1897
     },
     {
       "id": "fetch",
@@ -252,7 +252,7 @@
       "connected": true,
       "vendor": "modelcontextprotocol",
       "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
-      "ms": 753
+      "ms": 785
     },
     {
       "id": "memory",
@@ -288,13 +288,13 @@
           "label": "Reliability",
           "points": 20,
           "max": 20,
-          "detail": "Connected and listed 9 tools cleanly (1.8s incl. cold start)."
+          "detail": "Connected and listed 9 tools cleanly (2.3s incl. cold start)."
         }
       ],
       "connected": true,
       "vendor": "modelcontextprotocol",
       "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
-      "ms": 1764
+      "ms": 2302
     }
   ]
 }

@@ -2,6 +2,7 @@
 
 **Score any MCP server on the quality and honesty of its tool definitions — and get a badge for it.**
 
+[![npm](https://img.shields.io/npm/v/@konstro-build/mcpscore?color=cb3837&logo=npm)](https://www.npmjs.com/package/@konstro-build/mcpscore)
 [![MCP Quality](https://img.shields.io/badge/MCP%20Quality-86%2F100-green)](https://github.com/konstro-build/mcpscore)
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
@@ -48,17 +49,21 @@ Every score is **measured live** — mcpscore spawns the server, completes the M
 
 ## Use it
 
-```bash
-git clone https://github.com/konstro-build/mcpscore
-cd mcpscore
-npm install && npm run build
+No install — run it straight from npm:
 
-node dist/index.js run            # score the whole seed list -> results/
-node dist/index.js score memory   # score one server, see the full breakdown
-node dist/index.js badge memory   # print the README badge markdown
+```bash
+npx @konstro-build/mcpscore run            # score the seed servers -> leaderboard
+npx @konstro-build/mcpscore score memory   # one server, full 4-check breakdown
+npx @konstro-build/mcpscore badge memory   # print the README badge markdown
 ```
 
-*(Coming to npm so `npx mcpscore run` works anywhere — see roadmap.)*
+Or clone and build from source:
+
+```bash
+git clone https://github.com/konstro-build/mcpscore
+cd mcpscore && npm install && npm run build
+node dist/index.js run
+```
 
 ---
 
@@ -84,7 +89,7 @@ Open a PR adding your server to [`data/servers.json`](./data/servers.json) (id, 
 - Remote / Streamable-HTTP servers + credentialed servers
 - The full public registry (hundreds of servers), not just the seed list
 - A hosted web leaderboard
-- `npx mcpscore` via npm publish
+- More published versions + a global-install path
 
 ---
 
