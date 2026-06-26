@@ -18,25 +18,68 @@ function loadSpecs(): ServerSpec[] {
   return raw.measured ?? [];
 }
 
-function colorByPct(pct: number, s: string): string {
-  if (pct >= 80) return pc.green(s);
-  if (pct >= 60) return pc.yellow(s);
-  return pc.red(s);
+function colorFor(score: number): (s: string) => string {
+  return score >= 80 ? pc.green : score >= 60 ? pc.yellow : pc.red;
 }
 
-function printCard(c: Scorecard): void {
+/** A 10-char score bar: filled portion colored by score, rest dimmed. */
+function bar(pct: number, width = 10): string {
+  const f = Math.max(0, Math.min(width, Math.round((pct / 100) * width)));
+  return colorFor(pct)("█".repeat(f)) + pc.dim("░".repeat(width - f));
+}
+
+function pad(s: string, n: number): string {
+  return s.length >= n ? s.slice(0, n) : s + " ".repeat(n - s.length);
+}
+
+function banner(): void {
   console.log("");
-  console.log(`  ${pc.bold(c.label)}  ${colorByPct(c.total, pc.bold(`${c.total}/100`))} ${pc.dim(`(${c.grade})`)}`);
+  console.log(`  ${pc.bold(pc.cyan("mcpscore"))} ${pc.dim("· MCP server quality, measured live")}`);
+}
+
+function printScorecard(c: Scorecard): void {
+  const col = colorFor(c.total);
+  console.log("");
+  console.log(`  ${pc.bold(c.label)}  ${col(pc.bold(`${c.total}/100`))} ${pc.dim(`grade ${c.grade}`)}`);
   if (!c.connected) {
-    console.log(`  ${pc.red("x could not connect")} ${pc.dim(c.error ?? "")}`);
+    console.log(`  ${pc.red("× could not connect")} ${pc.dim(c.error ?? "")}\n`);
     return;
   }
-  console.log(`  ${pc.dim(`${c.toolCount} tools | ${((c.ms ?? 0) / 1000).toFixed(1)}s`)}`);
+  console.log(`  ${pc.dim(`${c.toolCount} tools · ${((c.ms ?? 0) / 1000).toFixed(1)}s`)}`);
+  console.log("");
   for (const ch of c.checks) {
-    const label = `${ch.points}/${ch.max}`.padEnd(7);
-    console.log(`    ${colorByPct((ch.points / ch.max) * 100, label)} ${ch.label}`);
-    console.log(`      ${pc.dim(ch.detail)}`);
+    const pct = (ch.points / ch.max) * 100;
+    console.log(`  ${bar(pct)}  ${pad(ch.label, 20)} ${colorFor(pct)(`${ch.points}/${ch.max}`)}`);
+    console.log(pc.dim(`               ${ch.detail}`));
   }
+  console.log("");
+}
+
+function printLeaderboard(cards: Scorecard[]): void {
+  const ranked = [...cards].sort((a, b) => b.total - a.total);
+  const measured = ranked.filter((c) => c.connected);
+  const tools = measured.reduce((s, c) => s + c.toolCount, 0);
+  const avg = measured.length ? Math.round(measured.reduce((s, c) => s + c.total, 0) / measured.length) : 0;
+  const noAnn = measured.filter((c) => (c.checks.find((x) => x.key === "annotations")?.points ?? 0) === 0).length;
+
+  console.log("");
+  console.log(`  ${pc.bold("MCP Quality Leaderboard")}`);
+  console.log(`  ${pc.dim("rank  server                 score              grade")}`);
+  ranked.forEach((c, i) => {
+    const col = colorFor(c.total);
+    const rank = pc.dim(pad(`${i + 1}`, 3));
+    const name = pad(c.label, 22);
+    const score = `${bar(c.total)} ${col(pad(String(c.total), 3))}`;
+    console.log(`  ${rank}  ${name} ${score}      ${col(pc.bold(c.grade))}`);
+  });
+  console.log("");
+  console.log(`  ${pc.dim(`${measured.length} servers · ${tools} tools · avg ${avg}/100`)}`);
+  if (noAnn > 0) {
+    console.log(
+      `  ${pc.yellow(`⚠  ${noAnn}/${measured.length} servers declare zero safety hints`)} ${pc.dim("— an agent can't tell which of their tools mutate state")}`,
+    );
+  }
+  console.log("");
 }
 
 const program = new Command();
@@ -49,17 +92,19 @@ program
   .command("run")
   .description("Score every seed server and write the leaderboard")
   .action(async () => {
+    banner();
     const specs = loadSpecs();
-    console.log(pc.bold(`\nScoring ${specs.length} MCP servers...\n`));
+    console.log(pc.dim(`  scoring ${specs.length} servers — each spawned live (first run downloads them)\n`));
     const cards: Scorecard[] = [];
     for (const spec of specs) {
-      process.stdout.write(pc.dim(`  - ${spec.label.padEnd(22)} `));
+      process.stdout.write(`  ${pc.dim("·")} ${pad(spec.label, 22)} `);
       const card = await scoreServer(spec);
       cards.push(card);
-      console.log(card.connected ? colorByPct(card.total, `${card.total}/100`) : pc.red("failed"));
+      console.log(card.connected ? colorFor(card.total)(`${card.total}/100`) : pc.red("failed"));
     }
+    printLeaderboard(cards);
     const { scoresPath, leaderboardPath } = writeResults(cards, RESULTS);
-    console.log(pc.green(`\nWrote ${path.relative(ROOT, scoresPath)} and ${path.relative(ROOT, leaderboardPath)}\n`));
+    console.log(`  ${pc.green("✓")} ${pc.dim(`wrote ${path.relative(ROOT, scoresPath)} + ${path.relative(ROOT, leaderboardPath)}`)}\n`);
   });
 
 program
@@ -72,8 +117,8 @@ program
       console.error(pc.red(`Unknown server: ${id}`));
       process.exit(1);
     }
-    printCard(await scoreServer(spec));
-    console.log("");
+    banner();
+    printScorecard(await scoreServer(spec));
   });
 
 program
@@ -82,7 +127,7 @@ program
   .action(() => {
     const p = path.join(RESULTS, "LEADERBOARD.md");
     if (!fs.existsSync(p)) {
-      console.error(pc.red("No leaderboard yet -- run `mcpscore run` first."));
+      console.error(pc.red("No leaderboard yet — run `mcpscore run` first."));
       process.exit(1);
     }
     console.log(fs.readFileSync(p, "utf8"));

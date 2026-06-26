@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace" font-size="15">
+  <rect x="0" y="0" width="840" height="430" rx="12" fill="#0d1117"/>
+  <rect x="0" y="0" width="840" height="40" rx="12" fill="#161b22"/>
+  <rect x="0" y="28" width="840" height="12" fill="#161b22"/>
+  <circle cx="24" cy="20" r="6" fill="#ff5f56"/>
+  <circle cx="46" cy="20" r="6" fill="#ffbd2e"/>
+  <circle cx="68" cy="20" r="6" fill="#27c93f"/>
+  <text x="420" y="25" text-anchor="middle" fill="#8b949e" font-size="13">mcpscore</text>
+
+  <g xml:space="preserve">
+    <text x="28" y="78"><tspan fill="#3fb950">$ </tspan><tspan fill="#c9d1d9">npx mcpscore run</tspan></text>
+
+    <text x="28" y="116"><tspan fill="#58a6ff" font-weight="bold">mcpscore</tspan><tspan fill="#8b949e"> · MCP server quality, measured live</tspan></text>
+
+    <text x="28" y="150" fill="#c9d1d9" font-weight="bold">MCP Quality Leaderboard</text>
+
+    <text x="28" y="178"><tspan fill="#8b949e"> 1  Time                </tspan><tspan fill="#3fb950">██████████</tspan><tspan fill="#3fb950" font-weight="bold"> 100  A</tspan></text>
+    <text x="28" y="200"><tspan fill="#8b949e"> 2  Filesystem          </tspan><tspan fill="#3fb950">█████████</tspan><tspan fill="#484f58">░</tspan><tspan fill="#3fb950" font-weight="bold">  94  A</tspan></text>
+    <text x="28" y="222"><tspan fill="#8b949e"> 3  Git                 </tspan><tspan fill="#3fb950">█████████</tspan><tspan fill="#484f58">░</tspan><tspan fill="#3fb950" font-weight="bold">  90  A</tspan></text>
+    <text x="28" y="244"><tspan fill="#8b949e"> 4  Everything          </tspan><tspan fill="#3fb950">████████</tspan><tspan fill="#484f58">░░</tspan><tspan fill="#3fb950" font-weight="bold">  80  B</tspan></text>
+    <text x="28" y="266"><tspan fill="#8b949e"> 5  Sequential Thinking </tspan><tspan fill="#3fb950">████████</tspan><tspan fill="#484f58">░░</tspan><tspan fill="#3fb950" font-weight="bold">  80  B</tspan></text>
+    <text x="28" y="288"><tspan fill="#8b949e"> 6  Fetch               </tspan><tspan fill="#3fb950">████████</tspan><tspan fill="#484f58">░░</tspan><tspan fill="#3fb950" font-weight="bold">  80  B</tspan></text>
+    <text x="28" y="310"><tspan fill="#8b949e"> 7  Memory              </tspan><tspan fill="#d29922">████████</tspan><tspan fill="#484f58">░░</tspan><tspan fill="#d29922" font-weight="bold">  76  C</tspan></text>
+
+    <text x="28" y="348" fill="#8b949e">7 servers · 52 tools · avg 86/100</text>
+    <text x="28" y="374"><tspan fill="#d29922">⚠  4/7 servers declare zero safety hints</tspan><tspan fill="#6e7681"> — agents can't tell which tools mutate state</tspan></text>
+    <text x="28" y="404"><tspan fill="#3fb950">✓ </tspan><tspan fill="#8b949e">wrote results/scores.json + results/LEADERBOARD.md</tspan></text>
+  </g>
+</svg>

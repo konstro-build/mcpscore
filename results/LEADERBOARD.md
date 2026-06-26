@@ -8,15 +8,15 @@
 | 1 | [Time](https://github.com/modelcontextprotocol/servers/tree/main/src/time) | **100** | A | 2 | 30/30 | 30/30 | 20/20 | 20/20 |
 | 2 | [Filesystem](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem) | **94** | A | 14 | 30/30 | 24/30 | 20/20 | 20/20 |
 | 3 | [Git](https://github.com/modelcontextprotocol/servers/tree/main/src/git) | **90** | A | 12 | 30/30 | 20/30 | 20/20 | 20/20 |
-| 4 | [Sequential Thinking](https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking) | **80** | B | 1 | 30/30 | 30/30 | 0/20 | 20/20 |
-| 5 | [Everything](https://github.com/modelcontextprotocol/servers/tree/main/src/everything) | **78** | C | 13 | 30/30 | 30/30 | 0/20 | 18/20 |
-| 6 | [Memory](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) | **76** | C | 9 | 30/30 | 26/30 | 0/20 | 20/20 |
-| 7 | [Fetch](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch) | **76** | C | 1 | 30/30 | 30/30 | 0/20 | 16/20 |
+| 4 | [Everything](https://github.com/modelcontextprotocol/servers/tree/main/src/everything) | **80** | B | 13 | 30/30 | 30/30 | 0/20 | 20/20 |
+| 5 | [Sequential Thinking](https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking) | **80** | B | 1 | 30/30 | 30/30 | 0/20 | 20/20 |
+| 6 | [Fetch](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch) | **80** | B | 1 | 30/30 | 30/30 | 0/20 | 20/20 |
+| 7 | [Memory](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) | **76** | C | 9 | 30/30 | 26/30 | 0/20 | 20/20 |
 
 ## What the data says
 
 - Measured **7** live MCP servers exposing **52** tools in total.
-- Average quality score: **85/100**.
+- Average quality score: **86/100**.
 - **4/7** servers declare **zero** safety annotations -- agents can't tell which of their tools mutate state.
 
 ## Get your badge

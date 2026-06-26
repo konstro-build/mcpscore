@@ -9,16 +9,14 @@ export function checkReliability(connected: boolean, toolCount: number, ms: numb
   if (!connected) {
     return { key: "reliability", label: "Reliability", points: 0, max, detail: "Failed to connect or list tools." };
   }
-  let points = 12;
-  if (toolCount > 0) points += 4;
-  if (ms < 8000) points += 4;
-  else if (ms < 20000) points += 2;
-  points = Math.min(points, max);
+  // Stable, not latency-sensitive: a clean handshake + real tools = full marks.
+  // (First-run npx/uvx download time would otherwise make scores wobble between runs.)
+  const points = toolCount > 0 ? max : 14;
   return {
     key: "reliability",
     label: "Reliability",
     points,
     max,
-    detail: `Connected and listed ${toolCount} tools in ${(ms / 1000).toFixed(1)}s.`,
+    detail: `Connected and listed ${toolCount} tools cleanly (${(ms / 1000).toFixed(1)}s incl. cold start).`,
   };
 }

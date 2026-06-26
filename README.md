@@ -2,8 +2,12 @@
 
 **Score any MCP server on the quality and honesty of its tool definitions — and get a badge for it.**
 
-[![MCP Quality](https://img.shields.io/badge/MCP%20Quality-85%2F100-green)](https://github.com/konstro-build/mcpscore)
+[![MCP Quality](https://img.shields.io/badge/MCP%20Quality-86%2F100-green)](https://github.com/konstro-build/mcpscore)
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
+
+<p align="center">
+  <img src="assets/demo.svg" alt="mcpscore scoring the 7 official MCP servers" width="780">
+</p>
 
 MCP servers are multiplying fast — but nobody measures whether their tools are actually well-built. Are the input schemas well-formed? Do tools carry real descriptions an LLM can act on? Do they declare which tools are **destructive**? `mcpscore` connects to a live MCP server, calls `tools/list`, and grades exactly what it finds — 0–100, with a one-line embeddable badge.
 
@@ -18,10 +22,10 @@ It doesn't read marketing. It reads the server.
 | 1 | Time | **100** | A | 2 | 30/30 | 30/30 | 20/20 | 20/20 |
 | 2 | Filesystem | **94** | A | 14 | 30/30 | 24/30 | 20/20 | 20/20 |
 | 3 | Git | **90** | A | 12 | 30/30 | 20/30 | 20/20 | 20/20 |
-| 4 | Sequential Thinking | **80** | B | 1 | 30/30 | 30/30 | 0/20 | 20/20 |
-| 5 | Everything | **78** | C | 13 | 30/30 | 30/30 | 0/20 | 18/20 |
-| 6 | Memory | **76** | C | 9 | 30/30 | 26/30 | 0/20 | 20/20 |
-| 7 | Fetch | **76** | C | 1 | 30/30 | 30/30 | 0/20 | 16/20 |
+| 4 | Everything | **80** | B | 13 | 30/30 | 30/30 | 0/20 | 20/20 |
+| 5 | Sequential Thinking | **80** | B | 1 | 30/30 | 30/30 | 0/20 | 20/20 |
+| 6 | Fetch | **80** | B | 1 | 30/30 | 30/30 | 0/20 | 20/20 |
+| 7 | Memory | **76** | C | 9 | 30/30 | 26/30 | 0/20 | 20/20 |
 
 **The finding that surprised me:** **4 of the 7 official servers declare zero safety annotations** (`readOnlyHint` / `destructiveHint`). An AI agent calling them literally cannot tell which tools only read data and which can delete it. Schemas are uniformly excellent; *safety honesty* is where even the reference servers fall down.
 
