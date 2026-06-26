@@ -1,0 +1,300 @@
+{
+  "generatedAt": "2026-06-26T17:43:23.746Z",
+  "count": 7,
+  "servers": [
+    {
+      "id": "time",
+      "label": "Time",
+      "tier": "measured",
+      "total": 100,
+      "grade": "A",
+      "toolCount": 2,
+      "checks": [
+        {
+          "key": "schema",
+          "label": "Schema honesty",
+          "points": 30,
+          "max": 30,
+          "detail": "All 2 tools expose well-formed object schemas with typed params."
+        },
+        {
+          "key": "descriptions",
+          "label": "Description quality",
+          "points": 30,
+          "max": 30,
+          "detail": "2/2 tools have real descriptions; 4/4 params documented."
+        },
+        {
+          "key": "annotations",
+          "label": "Safety honesty",
+          "points": 20,
+          "max": 20,
+          "detail": "2/2 tools declare safety annotations."
+        },
+        {
+          "key": "reliability",
+          "label": "Reliability",
+          "points": 20,
+          "max": 20,
+          "detail": "Connected and listed 2 tools in 3.4s."
+        }
+      ],
+      "connected": true,
+      "vendor": "modelcontextprotocol",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/time",
+      "ms": 3367
+    },
+    {
+      "id": "filesystem",
+      "label": "Filesystem",
+      "tier": "measured",
+      "total": 94,
+      "grade": "A",
+      "toolCount": 14,
+      "checks": [
+        {
+          "key": "schema",
+          "label": "Schema honesty",
+          "points": 30,
+          "max": 30,
+          "detail": "All 14 tools expose well-formed object schemas with typed params."
+        },
+        {
+          "key": "descriptions",
+          "label": "Description quality",
+          "points": 24,
+          "max": 30,
+          "detail": "14/14 tools have real descriptions; 7/25 params documented."
+        },
+        {
+          "key": "annotations",
+          "label": "Safety honesty",
+          "points": 20,
+          "max": 20,
+          "detail": "14/14 tools declare safety annotations."
+        },
+        {
+          "key": "reliability",
+          "label": "Reliability",
+          "points": 20,
+          "max": 20,
+          "detail": "Connected and listed 14 tools in 1.8s."
+        }
+      ],
+      "connected": true,
+      "vendor": "modelcontextprotocol",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+      "ms": 1843
+    },
+    {
+      "id": "git",
+      "label": "Git",
+      "tier": "measured",
+      "total": 90,
+      "grade": "A",
+      "toolCount": 12,
+      "checks": [
+        {
+          "key": "schema",
+          "label": "Schema honesty",
+          "points": 30,
+          "max": 30,
+          "detail": "All 12 tools expose well-formed object schemas with typed params."
+        },
+        {
+          "key": "descriptions",
+          "label": "Description quality",
+          "points": 20,
+          "max": 30,
+          "detail": "10/12 tools have real descriptions; 6/28 params documented. Missing: git_checkout, git_branch"
+        },
+        {
+          "key": "annotations",
+          "label": "Safety honesty",
+          "points": 20,
+          "max": 20,
+          "detail": "12/12 tools declare safety annotations."
+        },
+        {
+          "key": "reliability",
+          "label": "Reliability",
+          "points": 20,
+          "max": 20,
+          "detail": "Connected and listed 12 tools in 2.8s."
+        }
+      ],
+      "connected": true,
+      "vendor": "modelcontextprotocol",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/git",
+      "ms": 2781
+    },
+    {
+      "id": "sequential-thinking",
+      "label": "Sequential Thinking",
+      "tier": "measured",
+      "total": 80,
+      "grade": "B",
+      "toolCount": 1,
+      "checks": [
+        {
+          "key": "schema",
+          "label": "Schema honesty",
+          "points": 30,
+          "max": 30,
+          "detail": "All 1 tools expose well-formed object schemas with typed params."
+        },
+        {
+          "key": "descriptions",
+          "label": "Description quality",
+          "points": 30,
+          "max": 30,
+          "detail": "1/1 tools have real descriptions; 9/9 params documented."
+        },
+        {
+          "key": "annotations",
+          "label": "Safety honesty",
+          "points": 0,
+          "max": 20,
+          "detail": "No tools declare read-only/destructive hints -- an agent can't tell which mutate state."
+        },
+        {
+          "key": "reliability",
+          "label": "Reliability",
+          "points": 20,
+          "max": 20,
+          "detail": "Connected and listed 1 tools in 7.8s."
+        }
+      ],
+      "connected": true,
+      "vendor": "modelcontextprotocol",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking",
+      "ms": 7832
+    },
+    {
+      "id": "everything",
+      "label": "Everything",
+      "tier": "measured",
+      "total": 78,
+      "grade": "C",
+      "toolCount": 13,
+      "checks": [
+        {
+          "key": "schema",
+          "label": "Schema honesty",
+          "points": 30,
+          "max": 30,
+          "detail": "All 13 tools expose well-formed object schemas with typed params."
+        },
+        {
+          "key": "descriptions",
+          "label": "Description quality",
+          "points": 30,
+          "max": 30,
+          "detail": "13/13 tools have real descriptions; 15/16 params documented."
+        },
+        {
+          "key": "annotations",
+          "label": "Safety honesty",
+          "points": 0,
+          "max": 20,
+          "detail": "No tools declare read-only/destructive hints -- an agent can't tell which mutate state."
+        },
+        {
+          "key": "reliability",
+          "label": "Reliability",
+          "points": 18,
+          "max": 20,
+          "detail": "Connected and listed 13 tools in 12.1s."
+        }
+      ],
+      "connected": true,
+      "vendor": "modelcontextprotocol",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/everything",
+      "ms": 12142
+    },
+    {
+      "id": "memory",
+      "label": "Memory",
+      "tier": "measured",
+      "total": 76,
+      "grade": "C",
+      "toolCount": 9,
+      "checks": [
+        {
+          "key": "schema",
+          "label": "Schema honesty",
+          "points": 30,
+          "max": 30,
+          "detail": "All 9 tools expose well-formed object schemas with typed params."
+        },
+        {
+          "key": "descriptions",
+          "label": "Description quality",
+          "points": 26,
+          "max": 30,
+          "detail": "9/9 tools have real descriptions; 4/8 params documented."
+        },
+        {
+          "key": "annotations",
+          "label": "Safety honesty",
+          "points": 0,
+          "max": 20,
+          "detail": "No tools declare read-only/destructive hints -- an agent can't tell which mutate state."
+        },
+        {
+          "key": "reliability",
+          "label": "Reliability",
+          "points": 20,
+          "max": 20,
+          "detail": "Connected and listed 9 tools in 1.7s."
+        }
+      ],
+      "connected": true,
+      "vendor": "modelcontextprotocol",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+      "ms": 1689
+    },
+    {
+      "id": "fetch",
+      "label": "Fetch",
+      "tier": "measured",
+      "total": 76,
+      "grade": "C",
+      "toolCount": 1,
+      "checks": [
+        {
+          "key": "schema",
+          "label": "Schema honesty",
+          "points": 30,
+          "max": 30,
+          "detail": "All 1 tools expose well-formed object schemas with typed params."
+        },
+        {
+          "key": "descriptions",
+          "label": "Description quality",
+          "points": 30,
+          "max": 30,
+          "detail": "1/1 tools have real descriptions; 4/4 params documented."
+        },
+        {
+          "key": "annotations",
+          "label": "Safety honesty",
+          "points": 0,
+          "max": 20,
+          "detail": "No tools declare read-only/destructive hints -- an agent can't tell which mutate state."
+        },
+        {
+          "key": "reliability",
+          "label": "Reliability",
+          "points": 16,
+          "max": 20,
+          "detail": "Connected and listed 1 tools in 50.5s."
+        }
+      ],
+      "connected": true,
+      "vendor": "modelcontextprotocol",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
+      "ms": 50538
+    }
+  ]
+}

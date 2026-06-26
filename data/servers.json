@@ -1,0 +1,81 @@
+{
+  "measured": [
+    {
+      "id": "memory",
+      "label": "Memory",
+      "runner": "npx",
+      "package": "@modelcontextprotocol/server-memory",
+      "args": [],
+      "transport": "stdio",
+      "auth": "none",
+      "vendor": "modelcontextprotocol",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory"
+    },
+    {
+      "id": "everything",
+      "label": "Everything",
+      "runner": "npx",
+      "package": "@modelcontextprotocol/server-everything",
+      "args": [],
+      "transport": "stdio",
+      "auth": "none",
+      "vendor": "modelcontextprotocol",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/everything"
+    },
+    {
+      "id": "sequential-thinking",
+      "label": "Sequential Thinking",
+      "runner": "npx",
+      "package": "@modelcontextprotocol/server-sequential-thinking",
+      "args": [],
+      "transport": "stdio",
+      "auth": "none",
+      "vendor": "modelcontextprotocol",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking"
+    },
+    {
+      "id": "filesystem",
+      "label": "Filesystem",
+      "runner": "npx",
+      "package": "@modelcontextprotocol/server-filesystem",
+      "args": ["{TMPDIR}"],
+      "transport": "stdio",
+      "auth": "none",
+      "vendor": "modelcontextprotocol",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem"
+    },
+    {
+      "id": "fetch",
+      "label": "Fetch",
+      "runner": "uvx",
+      "package": "mcp-server-fetch",
+      "args": [],
+      "transport": "stdio",
+      "auth": "none",
+      "vendor": "modelcontextprotocol",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch"
+    },
+    {
+      "id": "time",
+      "label": "Time",
+      "runner": "uvx",
+      "package": "mcp-server-time",
+      "args": [],
+      "transport": "stdio",
+      "auth": "none",
+      "vendor": "modelcontextprotocol",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/time"
+    },
+    {
+      "id": "git",
+      "label": "Git",
+      "runner": "uvx",
+      "package": "mcp-server-git",
+      "args": [],
+      "transport": "stdio",
+      "auth": "none",
+      "vendor": "modelcontextprotocol",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/git"
+    }
+  ]
+}
